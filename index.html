@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM4 Network | Conexão Premium</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #020617;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.35), transparent 30%),
+        radial-gradient(circle at 90% 15%, rgba(147, 51, 234, 0.25), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.15), transparent 35%);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: linear-gradient(135deg, #2563eb, #9333ea, #fbbf24);
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .logo h2 {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .logo p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 18px;
+      padding: 14px 22px;
+      background: #22c55e;
+      color: #020617;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 12px 35px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #4ade80;
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: none;
+    }
+
+    .btn-purple {
+      background: #9333ea;
+      color: white;
+      box-shadow: 0 12px 35px rgba(147, 51, 234, 0.25);
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -2px;
+      font-weight: 900;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #93c5fd, #c084fc, #fde68a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin-top: 22px;
+      max-width: 610px;
+      color: #cbd5e1;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .phone {
+      margin-top: 16px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .mockup {
+      position: relative;
+      padding: 8px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.45), rgba(147,51,234,0.35), rgba(245,158,11,0.25));
+      box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+    }
+
+    .screen {
+      border-radius: 30px;
+      padding: 26px;
+      min-height: 470px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .status {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.12);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .player {
+      position: relative;
+      min-height: 285px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(15,23,42,0.88), rgba(30,64,175,0.62)),
+        radial-gradient(circle at center, rgba(147,51,234,0.35), transparent 45%);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 16px;
+    }
+
+    .player::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.12) 45%, transparent 70%);
+      transform: translateX(-120%);
+      animation: shine 4s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-120%); }
+      45% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .movie-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 18px;
+      opacity: 0.72;
+    }
+
+    .movie-card {
+      min-height: 112px;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(145deg, rgba(37,99,235,0.75), rgba(147,51,234,0.45));
+      box-shadow: inset 0 -45px 60px rgba(0,0,0,0.45);
+    }
+
+    .movie-card:nth-child(2) {
+      background: linear-gradient(145deg, rgba(245,158,11,0.65), rgba(239,68,68,0.45));
+    }
+
+    .movie-card:nth-child(3) {
+      background: linear-gradient(145deg, rgba(34,197,94,0.62), rgba(59,130,246,0.45));
+    }
+
+    .movie-card:nth-child(4) {
+      background: linear-gradient(145deg, rgba(99,102,241,0.72), rgba(236,72,153,0.42));
+    }
+
+    .movie-card:nth-child(5) {
+      background: linear-gradient(145deg, rgba(14,165,233,0.68), rgba(15,23,42,0.55));
+    }
+
+    .movie-card:nth-child(6) {
+      background: linear-gradient(145deg, rgba(234,179,8,0.62), rgba(124,58,237,0.48));
+    }
+
+    .movie-card strong {
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    .movie-card span {
+      margin-top: 5px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(2,6,23,0.35), rgba(2,6,23,0.75));
+    }
+
+    .play-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      background: rgba(96,165,250,0.22);
+      color: #93c5fd;
+      font-size: 34px;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 0 35px rgba(59,130,246,0.45);
+    }
+
+    .live-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42px;
+      background: rgba(2,6,23,0.78);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-track {
+      white-space: nowrap;
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 16s linear infinite;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .requested-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .requested-title h4 {
+      font-size: 14px;
+      color: #f8fafc;
+      letter-spacing: 0.2px;
+    }
+
+    .requested-title span {
+      font-size: 11px;
+      color: #86efac;
+      font-weight: 900;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.22);
+      padding: 6px 9px;
+      border-radius: 999px;
+    }
+
+    .requested-row {
+      display: flex;
+      gap: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .requested-pill {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-title.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      color: #93c5fd;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      margin-top: 14px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 28px;
+      background: rgba(255,255,255,0.065);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 26px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(59,130,246,0.16);
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .devices-box {
+      border-radius: 34px;
+      padding: 34px;
+      background: linear-gradient(90deg, rgba(37,99,235,0.15), rgba(147,51,234,0.13), rgba(245,158,11,0.12));
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .devices-box h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 12px;
+    }
+
+    .devices-box p {
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .plan.featured {
+      outline: 2px solid rgba(34,197,94,0.45);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .plan h3 {
+      font-size: 24px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .price {
+      margin: 24px 0 18px;
+      font-size: 40px;
+      font-weight: 900;
+    }
+
+    .features {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 28px;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .features li {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .check {
+      color: #86efac;
+      font-weight: 900;
+    }
+
+    .plan .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .request-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      border-radius: 34px;
+      padding: 38px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(147,51,234,0.14), rgba(34,197,94,0.10));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.22);
+    }
+
+    .request-box h2 {
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .request-box p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .request-card {
+      border-radius: 28px;
+      padding: 26px;
+      background: rgba(2,6,23,0.48);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .request-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+      font-weight: 800;
+    }
+
+    .request-step b {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34,197,94,0.16);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.22);
+    }
+
+    .reseller {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.065);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 42px;
+    }
+
+    .reseller h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .reseller p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .list-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-item {
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(2,6,23,0.42);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .faq {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    details {
+      border-radius: 24px;
+      padding: 20px;
+      background: rgba(255,255,255,0.065);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 900;
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 12px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .final-cta {
+      text-align: center;
+      border-radius: 34px;
+      padding: 54px 28px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(59,130,246,0.18), rgba(147,51,234,0.18));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(30px, 5vw, 50px);
+      margin-bottom: 14px;
+    }
+
+    .final-cta p {
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: #e2e8f0;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      border-radius: 999px;
+      padding: 15px 20px;
+      background: #22c55e;
+      color: #020617;
+      font-weight: 900;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 46px 0;
+      }
+
+      .benefits,
+      .plans,
+      .request-box,
+      .reseller {
+        grid-template-columns: 1fr;
+      }
+
+      .screen {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+      }
+
+      .navbar .btn {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .devices-box,
+      .request-box,
+      .reseller {
+        padding: 22px;
+      }
+
+      .floating-whatsapp {
+        left: 14px;
+        right: 14px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="#inicio">
+        <div class="logo-icon">JM</div>
+        <div>
+          <h2>JM4</h2>
+          <p>Conexão Premium</p>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#planos">Planos</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#revenda">Revenda</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20um%20plano%20e%20testar%20a%20qualidade%20do%20servi%C3%A7o." target="_blank">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="inicio">
+      <div>
+        <div class="badge">⭐ Streaming com atendimento premium</div>
+        <h1>Quer contratar um plano com qualidade? Vem para a <span class="gradient-text">JM4</span>.</h1>
+        <p>
+          Planos de entretenimento digital com ativação rápida, suporte no WhatsApp e orientação para assistir no seu aparelho favorito.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20um%20plano%20e%20testar%20a%20qualidade%20do%20servi%C3%A7o." target="_blank">
+            Quero contratar agora ➜
+          </a>
+          <a class="btn btn-outline" href="#planos">Ver planos</a>
+        </div>
+        <p class="phone">WhatsApp: +55 85 98612-5286</p>
+      </div>
+
+      <div class="mockup">
+        <div class="screen">
+          <div class="screen-top">
+            <div>
+              <h3>JM4 Play</h3>
+              <p style="font-size:12px;color:#94a3b8;margin-top:4px;">Painel de entretenimento</p>
+            </div>
+            <div class="status">Online</div>
+          </div>
+
+          <div class="player">
+            <div class="movie-bg">
+              <div class="movie-card"><strong>Projeto Hail Mary</strong><span>Mais pedido</span></div>
+              <div class="movie-card"><strong>O Diabo Veste Prada</strong><span>Clássico em alta</span></div>
+              <div class="movie-card"><strong>Predador Dominante</strong><span>Ação</span></div>
+              <div class="movie-card"><strong>A Vida de Chuck</strong><span>Drama</span></div>
+              <div class="movie-card"><strong>Socorro!</strong><span>Terror/Comédia</span></div>
+              <div class="movie-card"><strong>Lançamentos</strong><span>Catálogo</span></div>
+            </div>
+
+            <div class="player-overlay">
+              <div>
+                <div class="play-icon">▶</div>
+                <h2>JM4 Play rodando</h2>
+                <p style="font-size:14px;color:#cbd5e1;margin-top:8px;max-width:350px;">
+                  Filmes, séries, canais, esportes e conteúdos para assistir conforme o plano contratado.
+                </p>
+              </div>
+            </div>
+
+            <div class="live-bar">
+              <div class="live-track">🔥 Agora na JM4: filmes • séries • futebol ao vivo • canais 24h • infantil • lançamentos • suporte no WhatsApp • qualidade premium 🔥</div>
+            </div>
+          </div>
+
+          <div class="requested-title">
+            <h4>🔥 Mais pedidos do momento</h4>
+            <span>Atualizado</span>
+          </div>
+
+          <div class="requested-row">
+            <div class="requested-pill">Projeto Hail Mary</div>
+            <div class="requested-pill">O Diabo Veste Prada</div>
+            <div class="requested-pill">Predador Dominante</div>
+            <div class="requested-pill">A Vida de Chuck</div>
+            <div class="requested-pill">Socorro!</div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">HD</div>
+            <div class="mini-card">Suporte</div>
+            <div class="mini-card">Rápido</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Por que escolher</div>
+          <h2>O cliente chama e já recebe atenção.</h2>
+          <p>A JM4 foca em atendimento simples, preço justo e suporte para quem deseja contratar sem enrolação.</p>
+        </div>
+
+        <div class="benefits">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Ativação rápida</h3>
+            <p>Chamou, confirmou e recebe orientação para começar a assistir.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Qualidade de verdade</h3>
+            <p>Serviço organizado, com suporte e acompanhamento para o cliente.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Vários aparelhos</h3>
+            <p>Celular, TV Box, Android, Smart TV, Roku e outros dispositivos compatíveis.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>Suporte no WhatsApp</h3>
+            <p>Atendimento direto para instalação, renovação e dúvidas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="devices-box">
+          <h2>Funciona no aparelho que você já usa.</h2>
+          <p>Antes de contratar, fale no WhatsApp para confirmar compatibilidade e receber orientação de instalação.</p>
+          <div class="chips">
+            <span class="chip">Smart TV</span>
+            <span class="chip">TV Box</span>
+            <span class="chip">Android</span>
+            <span class="chip">Celular</span>
+            <span class="chip">Roku</span>
+            <span class="chip">Tablet</span>
+            <span class="chip">Computador</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="container">
+        <div class="section-title center">
+          <div class="eyebrow" style="color:#fde68a;">Planos JM4</div>
+          <h2>Escolha seu pacote e chame no WhatsApp.</h2>
+          <p>Valores editáveis. Confirme disponibilidade, aparelhos compatíveis e condições atuais pelo atendimento.</p>
+        </div>
+
+        <div class="plans">
+          <div class="card plan featured">
+            <div class="plan-top">
+              <h3>Plano Mensal</h3>
+              <span class="tag">Mais pedido</span>
+            </div>
+            <p>Ideal para quem quer assistir com qualidade e suporte rápido.</p>
+            <div class="price">R$25,00</div>
+            <ul class="features">
+              <li><span class="check">✓</span> Ativação rápida</li>
+              <li><span class="check">✓</span> Suporte via WhatsApp</li>
+              <li><span class="check">✓</span> Compatível com vários aparelhos</li>
+              <li><span class="check">✓</span> Sem fidelidade</li>
+            </ul>
+            <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20o%20plano%20mensal.%20Pode%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F" target="_blank">Quero o mensal</a>
+          </div>
+
+          <div class="card plan">
+            <div class="plan-top">
+              <h3>Plano Trimestral</h3>
+              <span class="tag">Economia</span>
+            </div>
+            <p>Para quem quer ficar tranquilo por mais tempo pagando menos.</p>
+            <div class="price">R$70,00</div>
+            <ul class="features">
+              <li><span class="check">✓</span> 3 meses de acesso</li>
+              <li><span class="check">✓</span> Prioridade no suporte</li>
+              <li><span class="check">✓</span> Orientação de instalação</li>
+              <li><span class="check">✓</span> Melhor custo-benefício</li>
+            </ul>
+            <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20o%20plano%20trimestral.%20Pode%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F" target="_blank">Quero o trimestral</a>
+          </div>
+
+          <div class="card plan">
+            <div class="plan-top">
+              <h3>Plano Anual</h3>
+              <span class="tag">Premium</span>
+            </div>
+            <p>O plano para quem quer fechar o ano com entretenimento garantido.</p>
+            <div class="price">R$145,00</div>
+            <ul class="features">
+              <li><span class="check">✓</span> 12 meses de acesso</li>
+              <li><span class="check">✓</span> Economia no ano</li>
+              <li><span class="check">✓</span> Suporte completo</li>
+              <li><span class="check">✓</span> Atendimento personalizado</li>
+            </ul>
+            <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20o%20plano%20anual.%20Pode%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F" target="_blank">Quero o anual</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedidos">
+      <div class="container request-box">
+        <div>
+          <div class="eyebrow" style="color:#86efac;">Lista de pedidos JM4</div>
+          <h2>Não achou um filme ou série?</h2>
+          <p>
+            Sem problema. O cliente pode enviar o pedido pela nossa lista oficial. A JM4 recebe, organiza por ordem de solicitação e verifica a disponibilidade para adicionar conforme o sistema e as regras do serviço.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://netuno.space/pedidos" target="_blank">Fazer pedido agora ➜</a>
+            <a class="btn btn-outline" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20pedir%20um%20filme%20ou%20s%C3%A9rie%20que%20n%C3%A3o%20encontrei%20no%20sistema." target="_blank">Tirar dúvida no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="request-card">
+          <div class="request-step"><b>1</b><span>Entre na lista de pedidos da JM4.</span></div>
+          <div class="request-step"><b>2</b><span>Informe o nome do filme ou série que você deseja.</span></div>
+          <div class="request-step"><b>3</b><span>A equipe recebe e organiza por ordem de chegada.</span></div>
+          <div class="request-step"><b>4</b><span>Quando disponível, o conteúdo pode entrar no sistema.</span></div>
+          <p style="font-size:12px;color:#94a3b8;margin-top:12px;">
+            Pedidos sujeitos à disponibilidade, compatibilidade e autorização do serviço.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="revenda">
+      <div class="container reseller">
+        <div>
+          <div class="card-icon">👥</div>
+          <h2>Quer revender JM4?</h2>
+          <p>
+            Entre para a revenda e tenha uma oportunidade de vender planos todos os meses com suporte, orientação e material de divulgação.
+          </p>
+        </div>
+        <div class="list-box">
+          <div class="list-item"><span class="check">✓</span> Painel organizado</div>
+          <div class="list-item"><span class="check">✓</span> Suporte para revendedor</div>
+          <div class="list-item"><span class="check">✓</span> Material de divulgação</div>
+          <div class="list-item"><span class="check">✓</span> Atendimento para tirar dúvidas</div>
+          <a class="btn btn-purple" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Tenho%20interesse%20em%20ser%20revendedor.%20Pode%20me%20explicar%20como%20funciona%3F" target="_blank">Quero ser revendedor</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq">
+        <div class="section-title center">
+          <h2>Dúvidas rápidas</h2>
+          <p>Antes de contratar, tire suas principais dúvidas no atendimento.</p>
+        </div>
+
+        <details>
+          <summary>Como faço para contratar?</summary>
+          <p>Clique no botão do WhatsApp, escolha o plano e receba as instruções para ativação.</p>
+        </details>
+
+        <details>
+          <summary>Funciona na minha TV?</summary>
+          <p>A compatibilidade depende do modelo e do aplicativo usado. A equipe confirma com você no atendimento.</p>
+        </details>
+
+        <details>
+          <summary>Tem suporte depois da compra?</summary>
+          <p>Sim. A JM4 acompanha instalação, dúvidas, renovação e orientações básicas.</p>
+        </details>
+
+        <details>
+          <summary>Posso pedir filme ou série que não encontrei?</summary>
+          <p>Sim. Acesse a lista oficial em https://netuno.space/pedidos e envie seu pedido. A JM4 organiza por ordem de solicitação e verifica a disponibilidade.</p>
+        </details>
+
+        <details>
+          <summary>Posso revender?</summary>
+          <p>Sim. Chame no WhatsApp e peça as condições atuais para revendedores.</p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <div class="container final-cta">
+        <h2>Contrate hoje e comece com orientação completa.</h2>
+        <p>Fale agora com a JM4, escolha seu plano e receba o passo a passo para assistir do jeito certo.</p>
+        <a class="btn" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20um%20plano%20e%20testar%20a%20qualidade%20do%20servi%C3%A7o." target="_blank">Chamar JM4 no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>JM4 Network — Conexão Premium</strong></p>
+      <p style="margin-top:8px;">Atendimento via WhatsApp: +55 85 98612-5286</p>
+      <p style="margin-top:8px;font-size:12px;">Use apenas conteúdos, aplicativos e serviços autorizados conforme a legislação aplicável.</p>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5585986125286?text=Ol%C3%A1%2C%20JM4!%20Quero%20contratar%20um%20plano%20e%20testar%20a%20qualidade%20do%20servi%C3%A7o." target="_blank">
+    💬 Contratar
+  </a>
+</body>
+</html>
